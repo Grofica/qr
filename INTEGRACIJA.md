@@ -69,3 +69,23 @@ Nema servera ni baze: sve su statički fajlovi.
 * Protresanje telefona na iPhone-u traži dozvolu koju stranica traži pri pokretanju.
 * Video sa telefona u H.265 (HEVC) neki pregledači ne puštaju; najsigurniji je H.264 mp4.
 * Dobra fotografija za prepoznavanje ima dosta detalja i kontrasta. Glatke ili ponavljajuće slike se loše prepoznaju.
+
+## Hologram (po Z osi)
+Svaki element može imati `tilt` (0 do 90, stepeni), `zoff` (visina iznad fotografije, deo širine fotke) i `face` (podrazumevano true).
+Kad je `tilt` veći od 0, `x`/`y` je tačka na fotografiji gde element "stoji" (donja ivica), a element se uspravlja iz ravni fotke po Z osi.
+Sa `face` aktivnim okreće se ka kameri (engine čita `Studio.viewCam`, viewer ga postavlja svaki frejm).
+U editoru: Raspored → Hologram, i dugme "3D pregled" za gledanje iskosa.
+
+## Animacije kao u PowerPoint-u
+`enter.anim`: none, fade, fly (smer = `enter.from`), rise, sink, fall, wipe-l/r/t/b, stretch, grow-turn, pop, zoom, grow, flip, spin, drop, bounce, wobble.
+`enter.easing`: out, lin, inout, back, elastic, bounce. `exit.anim` (+ `exit.from`): isti izbor, ili "same" (pojavljivanje unazad).
+Start: trigger auto = sa prethodnim, after = posle izabranog elementa, tap = na dodir.
+
+## YouTube
+Element tipa `youtube`: `{url, title, w, radius, shadow}`. U AR-u je sličica sa dugmetom; dodir (akcija `youtube`) otvara video preko celog ekrana (youtube-nocookie embed, `Studio.youtube(url)`). Sličica se učitava sa i.ytimg.com, potreban je internet.
+
+## Uvećavanje slike / videa
+Svaka slika i svaki video (i kad je samo jedan) može da se uveća preko celog ekrana: slika na dodir, video na dvostruki dodir (dvostruki dodir radi i na slici). Slika se u uvećanju štipa i povlači, dvostruki dodir je 2,5x. Po elementu se isključuje kvačicom "Uveća se preko celog ekrana" (`zoom:false`). Ako slika ima pravu akciju na dodir (link, YouTube...), dodir radi nju, a uvećanje ostaje na dvostruki dodir.
+
+## Trajanja i glađenje
+Podrazumevano ulaz traje 2000 ms, izlaz 1500 ms (`animV2` u fotografiji označava da je starije projekte već prevelo). Na kameri se poza fotografije ublažava: mirno stoji bez drhtanja, a brz pokret prati odmah.
