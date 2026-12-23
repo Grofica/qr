@@ -1,0 +1,7 @@
+*.mp4 binary -delta
+*.mov binary -delta
+*.jpg binary -delta
+*.jpeg binary -delta
+*.png binary -delta
+*.gif binary -delta
+*.mind binary -delta
