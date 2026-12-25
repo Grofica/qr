@@ -89,3 +89,9 @@ Svaka slika i svaki video (i kad je samo jedan) može da se uveća preko celog e
 
 ## Trajanja i glađenje
 Podrazumevano ulaz traje 2000 ms, izlaz 1500 ms (`animV2` u fotografiji označava da je starije projekte već prevelo). Na kameri se poza fotografije ublažava: mirno stoji bez drhtanja, a brz pokret prati odmah.
+
+## Štipanje i uvećanje videa
+Sve slike i svi video snimci su podrazumevano skalabilni sa dva prsta (`scalable:true`, 0,3x do 4x; pri ponovnom skeniranju se vrate na početnu veličinu). Uvećanje videa preko celog ekrana koristi isti video element (bez drugog dekodiranja), pa ne opterećuje telefon.
+
+## Učitavanje videa
+U pregledu i na telefonu svaki video na početku učitava samo osnovne podatke (preload=metadata), a ceo se učitava tek kad njegova fotografija dođe na red. Tako 10+ videa ne zagušuje telefon. U editoru je i dalje sve učitano radi pregleda.
